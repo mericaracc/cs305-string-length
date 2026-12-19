@@ -1,0 +1,67 @@
+C++	S01	input	Hello	48 65 6C 6C 6F 
+C++	S01	length	5	
+C++	S01	reverse	olleH	6F 6C 6C 65 48 
+C++	S01	first3	Hel	48 65 6C 
+C++	S01	upper	HELLO	48 45 4C 4C 4F 
+C++	S02	input	ÄÄ‡Å¡Å¾Ä‘	C4 8D C4 87 C5 A1 C5 BE C4 91 
+C++	S02	length	10	
+C++	S02	reverse	‘Ä¾Å¡Å‡ÄÄ	91 C4 BE C5 A1 C5 87 C4 8D C4 
+C++	S02	first3	ÄÄ	C4 8D C4 
+C++	S02	upper	ÄÄ‡Å¡Å¾Ä‘	C4 8D C4 87 C5 A1 C5 BE C4 91 
+C++	S03	input	DÅ¾emal BijediÄ‡	44 C5 BE 65 6D 61 6C 20 42 69 6A 65 64 69 C4 87 
+C++	S03	length	16	
+C++	S03	reverse	‡ÄidejiB lame¾ÅD	87 C4 69 64 65 6A 69 42 20 6C 61 6D 65 BE C5 44 
+C++	S03	first3	DÅ¾	44 C5 BE 
+C++	S03	upper	DÅ¾EMAL BIJEDIÄ‡	44 C5 BE 45 4D 41 4C 20 42 49 4A 45 44 49 C4 87 
+C++	S04	input	StraÃŸe	53 74 72 61 C3 9F 65 
+C++	S04	length	7	
+C++	S04	reverse	eŸÃartS	65 9F C3 61 72 74 53 
+C++	S04	first3	Str	53 74 72 
+C++	S04	upper	STRAÃŸE	53 54 52 41 C3 9F 45 
+C++	S05	input	ğŸ˜€	F0 9F 98 80 
+C++	S05	length	4	
+C++	S05	reverse	€˜Ÿğ	80 98 9F F0 
+C++	S05	first3	ğŸ˜	F0 9F 98 
+C++	S05	upper	ğŸ˜€	F0 9F 98 80 
+C++	S06	input	ğŸ‘ğŸ½	F0 9F 91 8D F0 9F 8F BD 
+C++	S06	length	8	
+C++	S06	reverse	½Ÿğ‘Ÿğ	BD 8F 9F F0 8D 91 9F F0 
+C++	S06	first3	ğŸ‘	F0 9F 91 
+C++	S06	upper	ğŸ‘ğŸ½	F0 9F 91 8D F0 9F 8F BD 
+C++	S07	input	ğŸ‡§ğŸ‡¦	F0 9F 87 A7 F0 9F 87 A6 
+C++	S07	length	8	
+C++	S07	reverse	¦‡Ÿğ§‡Ÿğ	A6 87 9F F0 A7 87 9F F0 
+C++	S07	first3	ğŸ‡	F0 9F 87 
+C++	S07	upper	ğŸ‡§ğŸ‡¦	F0 9F 87 A7 F0 9F 87 A6 
+C++	S08	input	CafÃ©	43 61 66 C3 A9 
+C++	S08	length	5	
+C++	S08	reverse	©ÃfaC	A9 C3 66 61 43 
+C++	S08	first3	Caf	43 61 66 
+C++	S08	upper	CAFÃ©	43 41 46 C3 A9 
+C++	S09	input	CafeÌ	43 61 66 65 CC 81 
+C++	S09	length	6	
+C++	S09	reverse	ÌefaC	81 CC 65 66 61 43 
+C++	S09	first3	Caf	43 61 66 
+C++	S09	upper	CAFEÌ	43 41 46 45 CC 81 
+C++	S10	input	ÄŒolo	C4 8C 6F 6C 6F 
+C++	S10	length	5	
+C++	S10	reverse	oloŒÄ	6F 6C 6F 8C C4 
+C++	S10	first3	ÄŒo	C4 8C 6F 
+C++	S10	upper	ÄŒOLO	C4 8C 4F 4C 4F 
+C++	S11	input	CÌŒolo	43 CC 8C 6F 6C 6F 
+C++	S11	length	6	
+C++	S11	reverse	oloŒÌC	6F 6C 6F 8C CC 43 
+C++	S11	first3	CÌŒ	43 CC 8C 
+C++	S11	upper	CÌŒOLO	43 CC 8C 4F 4C 4F 
+C++	S12	input	Ana ğŸ‘ğŸ½ğŸ‡§ğŸ‡¦	41 6E 61 20 F0 9F 91 8D F0 9F 8F BD F0 9F 87 A7 F0 9F 87 A6 
+C++	S12	length	20	
+C++	S12	reverse	¦‡Ÿğ§‡Ÿğ½Ÿğ‘Ÿğ anA	A6 87 9F F0 A7 87 9F F0 BD 8F 9F F0 8D 91 9F F0 20 61 6E 41 
+C++	S12	first3	Ana	41 6E 61 
+C++	S12	upper	ANA ğŸ‘ğŸ½ğŸ‡§ğŸ‡¦	41 4E 41 20 F0 9F 91 8D F0 9F 8F BD F0 9F 87 A7 F0 9F 87 A6 
+C++	S13	input	ğŸ‘¨â€ğŸ‘©â€ğŸ‘§	F0 9F 91 A8 E2 80 8D F0 9F 91 A9 E2 80 8D F0 9F 91 A7 
+C++	S13	length	18	
+C++	S13	reverse	§‘Ÿğ€â©‘Ÿğ€â¨‘Ÿğ	A7 91 9F F0 8D 80 E2 A9 91 9F F0 8D 80 E2 A8 91 9F F0 
+C++	S13	first3	ğŸ‘	F0 9F 91 
+C++	S13	upper	ğŸ‘¨â€ğŸ‘©â€ğŸ‘§	F0 9F 91 A8 E2 80 8D F0 9F 91 A9 E2 80 8D F0 9F 91 A7 
+C++	S08=S09	compare	false	
+C++	S10=S11	compare	false	

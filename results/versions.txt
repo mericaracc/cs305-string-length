@@ -1,0 +1,9 @@
+UTC 2026-12-19T19:58:56Z
+Darwin 24.6.0 arm64
+macOS 15.8.1
+Python 3.10.7
+Node.js v25.9.0 (V8 14.1.146.11-node.25)
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+C++ flags: -std=c++17
+.NET SDK 8.0.428
+Microsoft.NETCore.App 8.0.34

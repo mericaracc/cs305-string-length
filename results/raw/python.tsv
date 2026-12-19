@@ -1,0 +1,67 @@
+Python	S01	input	Hello	0048 0065 006C 006C 006F 
+Python	S01	length	5	
+Python	S01	reverse	olleH	006F 006C 006C 0065 0048 
+Python	S01	first3	Hel	0048 0065 006C 
+Python	S01	upper	HELLO	0048 0045 004C 004C 004F 
+Python	S02	input	čćšžđ	010D 0107 0161 017E 0111 
+Python	S02	length	5	
+Python	S02	reverse	đžšćč	0111 017E 0161 0107 010D 
+Python	S02	first3	čćš	010D 0107 0161 
+Python	S02	upper	ČĆŠŽĐ	010C 0106 0160 017D 0110 
+Python	S03	input	Džemal Bijedić	0044 017E 0065 006D 0061 006C 0020 0042 0069 006A 0065 0064 0069 0107 
+Python	S03	length	14	
+Python	S03	reverse	ćidejiB lamežD	0107 0069 0064 0065 006A 0069 0042 0020 006C 0061 006D 0065 017E 0044 
+Python	S03	first3	Dže	0044 017E 0065 
+Python	S03	upper	DŽEMAL BIJEDIĆ	0044 017D 0045 004D 0041 004C 0020 0042 0049 004A 0045 0044 0049 0106 
+Python	S04	input	Straße	0053 0074 0072 0061 00DF 0065 
+Python	S04	length	6	
+Python	S04	reverse	eßartS	0065 00DF 0061 0072 0074 0053 
+Python	S04	first3	Str	0053 0074 0072 
+Python	S04	upper	STRASSE	0053 0054 0052 0041 0053 0053 0045 
+Python	S05	input	😀	1F600 
+Python	S05	length	1	
+Python	S05	reverse	😀	1F600 
+Python	S05	first3	😀	1F600 
+Python	S05	upper	😀	1F600 
+Python	S06	input	👍🏽	1F44D 1F3FD 
+Python	S06	length	2	
+Python	S06	reverse	🏽👍	1F3FD 1F44D 
+Python	S06	first3	👍🏽	1F44D 1F3FD 
+Python	S06	upper	👍🏽	1F44D 1F3FD 
+Python	S07	input	🇧🇦	1F1E7 1F1E6 
+Python	S07	length	2	
+Python	S07	reverse	🇦🇧	1F1E6 1F1E7 
+Python	S07	first3	🇧🇦	1F1E7 1F1E6 
+Python	S07	upper	🇧🇦	1F1E7 1F1E6 
+Python	S08	input	Café	0043 0061 0066 00E9 
+Python	S08	length	4	
+Python	S08	reverse	éfaC	00E9 0066 0061 0043 
+Python	S08	first3	Caf	0043 0061 0066 
+Python	S08	upper	CAFÉ	0043 0041 0046 00C9 
+Python	S09	input	Café	0043 0061 0066 0065 0301 
+Python	S09	length	5	
+Python	S09	reverse	́efaC	0301 0065 0066 0061 0043 
+Python	S09	first3	Caf	0043 0061 0066 
+Python	S09	upper	CAFÉ	0043 0041 0046 0045 0301 
+Python	S10	input	Čolo	010C 006F 006C 006F 
+Python	S10	length	4	
+Python	S10	reverse	oloČ	006F 006C 006F 010C 
+Python	S10	first3	Čol	010C 006F 006C 
+Python	S10	upper	ČOLO	010C 004F 004C 004F 
+Python	S11	input	Čolo	0043 030C 006F 006C 006F 
+Python	S11	length	5	
+Python	S11	reverse	olǒC	006F 006C 006F 030C 0043 
+Python	S11	first3	Čo	0043 030C 006F 
+Python	S11	upper	ČOLO	0043 030C 004F 004C 004F 
+Python	S12	input	Ana 👍🏽🇧🇦	0041 006E 0061 0020 1F44D 1F3FD 1F1E7 1F1E6 
+Python	S12	length	8	
+Python	S12	reverse	🇦🇧🏽👍 anA	1F1E6 1F1E7 1F3FD 1F44D 0020 0061 006E 0041 
+Python	S12	first3	Ana	0041 006E 0061 
+Python	S12	upper	ANA 👍🏽🇧🇦	0041 004E 0041 0020 1F44D 1F3FD 1F1E7 1F1E6 
+Python	S13	input	👨‍👩‍👧	1F468 200D 1F469 200D 1F467 
+Python	S13	length	5	
+Python	S13	reverse	👧‍👩‍👨	1F467 200D 1F469 200D 1F468 
+Python	S13	first3	👨‍👩	1F468 200D 1F469 
+Python	S13	upper	👨‍👩‍👧	1F468 200D 1F469 200D 1F467 
+Python	S08=S09	compare	false	
+Python	S10=S11	compare	false	
