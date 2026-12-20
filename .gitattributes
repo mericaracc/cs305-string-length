@@ -1,4 +1,4 @@
 * text=auto eol=lf
-data/test_strings.txt -text
-results/raw/*.tsv -text -whitespace
-results/raw/cpp.tsv -diff
+test_strings.txt -text
+results/*.txt -text -whitespace
+results/cpp.txt -diff

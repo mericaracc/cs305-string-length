@@ -1,0 +1,68 @@
+ID,Operation,Python,JavaScript,C#,C++
+S01,input,Hello,Hello,Hello,Hello
+S01,length,5,5,5,5
+S01,reverse,olleH,olleH,olleH,olleH
+S01,first3,Hel,Hel,Hel,Hel
+S01,upper,HELLO,HELLO,HELLO,HELLO
+S02,input,čćšžđ,čćšžđ,čćšžđ,čćšžđ
+S02,length,5,5,5,10
+S02,reverse,đžšćč,đžšćč,đžšćč,codes 145 196 190 197 161 197 135 196 141 196
+S02,first3,čćš,čćš,čćš,codes 196 141 196
+S02,upper,ČĆŠŽĐ,ČĆŠŽĐ,ČĆŠŽĐ,čćšžđ
+S03,input,Džemal Bijedić,Džemal Bijedić,Džemal Bijedić,Džemal Bijedić
+S03,length,14,14,14,16
+S03,reverse,ćidejiB lamežD,ćidejiB lamežD,ćidejiB lamežD,codes 135 196 105 100 101 106 105 66 32 108 97 109 101 190 197 68
+S03,first3,Dže,Dže,Dže,Dž
+S03,upper,DŽEMAL BIJEDIĆ,DŽEMAL BIJEDIĆ,DŽEMAL BIJEDIĆ,DžEMAL BIJEDIć
+S04,input,Straße,Straße,Straße,Straße
+S04,length,6,6,6,7
+S04,reverse,eßartS,eßartS,eßartS,codes 101 159 195 97 114 116 83
+S04,first3,Str,Str,Str,Str
+S04,upper,STRASSE,STRASSE,STRAßE,STRAßE
+S05,input,😀,😀,😀,😀
+S05,length,1,2,2,4
+S05,reverse,😀,codes 56832 55357,codes 56832 55357,codes 128 152 159 240
+S05,first3,😀,😀,😀,codes 240 159 152
+S05,upper,😀,😀,😀,😀
+S06,input,👍🏽,👍🏽,👍🏽,👍🏽
+S06,length,2,4,4,8
+S06,reverse,🏽👍,codes 57341 55356 56397 55357,codes 57341 55356 56397 55357,codes 189 143 159 240 141 145 159 240
+S06,first3,👍🏽,codes 55357 56397 55356,codes 55357 56397 55356,codes 240 159 145
+S06,upper,👍🏽,👍🏽,👍🏽,👍🏽
+S07,input,🇧🇦,🇧🇦,🇧🇦,🇧🇦
+S07,length,2,4,4,8
+S07,reverse,🇦🇧,codes 56806 55356 56807 55356,codes 56806 55356 56807 55356,codes 166 135 159 240 167 135 159 240
+S07,first3,🇧🇦,codes 55356 56807 55356,codes 55356 56807 55356,codes 240 159 135
+S07,upper,🇧🇦,🇧🇦,🇧🇦,🇧🇦
+S08,input,Café,Café,Café,Café
+S08,length,4,4,4,5
+S08,reverse,éfaC,éfaC,éfaC,codes 169 195 102 97 67
+S08,first3,Caf,Caf,Caf,Caf
+S08,upper,CAFÉ,CAFÉ,CAFÉ,CAFé
+S09,input,Café,Café,Café,Café
+S09,length,5,5,5,6
+S09,reverse,́efaC,́efaC,́efaC,codes 129 204 101 102 97 67
+S09,first3,Caf,Caf,Caf,Caf
+S09,upper,CAFÉ,CAFÉ,CAFÉ,CAFÉ
+S10,input,Čolo,Čolo,Čolo,Čolo
+S10,length,4,4,4,5
+S10,reverse,oloČ,oloČ,oloČ,codes 111 108 111 140 196
+S10,first3,Čol,Čol,Čol,Čo
+S10,upper,ČOLO,ČOLO,ČOLO,ČOLO
+S11,input,Čolo,Čolo,Čolo,Čolo
+S11,length,5,5,5,6
+S11,reverse,olǒC,olǒC,olǒC,codes 111 108 111 140 204 67
+S11,first3,Čo,Čo,Čo,Č
+S11,upper,ČOLO,ČOLO,ČOLO,ČOLO
+S12,input,Ana 👍🏽🇧🇦,Ana 👍🏽🇧🇦,Ana 👍🏽🇧🇦,Ana 👍🏽🇧🇦
+S12,length,8,12,12,20
+S12,reverse,🇦🇧🏽👍 anA,codes 56806 55356 56807 55356 57341 55356 56397 55357 32 97 110 65,codes 56806 55356 56807 55356 57341 55356 56397 55357 32 97 110 65,codes 166 135 159 240 167 135 159 240 189 143 159 240 141 145 159 240 32 97 110 65
+S12,first3,Ana,Ana,Ana,Ana
+S12,upper,ANA 👍🏽🇧🇦,ANA 👍🏽🇧🇦,ANA 👍🏽🇧🇦,ANA 👍🏽🇧🇦
+S13,input,👨‍👩‍👧,👨‍👩‍👧,👨‍👩‍👧,👨‍👩‍👧
+S13,length,5,8,8,18
+S13,reverse,👧‍👩‍👨,codes 56423 55357 8205 56425 55357 8205 56424 55357,codes 56423 55357 8205 56425 55357 8205 56424 55357,codes 167 145 159 240 141 128 226 169 145 159 240 141 128 226 168 145 159 240
+S13,first3,👨‍👩,👨‍,👨‍,codes 240 159 145
+S13,upper,👨‍👩‍👧,👨‍👩‍👧,👨‍👩‍👧,👨‍👩‍👧
+S08=S09,compare,false,false,false,false
+S10=S11,compare,false,false,false,false

@@ -1,56 +1,45 @@
 # How long is this string?
 
-**CS305 · Programming Languages · Project 5 · S2-G12**
+CS305 · Project 5 · S2-G12
 
-[Results table](results/) · [Analysis](docs/analysis.md) · [Test inputs](data/) · [Run the experiment](#run-the-experiment)
+Yunus Yedek, Meriç Araç, Atacan Acar
 
-How does each language define string length, and what happens when a program processes Bosnian names, accented letters or emoji one unit at a time?
+**Research question**
+What does each language count as one element of a string, and how does that affect text such as Bosnian names?
 
-| Input | Python | JavaScript | C# | C++ |
-|:---|---:|---:|---:|---:|
-| `Hello` | 5 | 5 | 5 | 5 |
-| `čćšžđ` | 5 | 5 | 5 | 10 |
-| `😀` | 1 | 2 | 2 | 4 |
-| `👍🏽` | 2 | 4 | 4 | 8 |
-| `👨‍👩‍👧` | 5 | 8 | 8 | 18 |
-
-A single visible emoji can occupy several units. The four programs use each language's ordinary string operations so we can see where those units diverge.
+[Results table](results/results_table.csv) · [Analysis](analysis.md) · [Test strings](test_strings.txt) · [Versions](results/versions.txt)
 
 ## Experiment
 
-We measure length, reverse order, the first three units and uppercase conversion on [13 UTF-8 inputs](data/test_strings.txt). Two additional comparisons test visually identical strings in composed and decomposed forms. The raw logs include the input and hexadecimal units so the results can be checked independently of font rendering.
+We used the same 13 strings in [Python](src/string_probe.py), [JavaScript](src/string_probe.js), [C#](src/StringProbe.cs) and [C++](src/string_probe.cpp).
 
-| Probe | Unit counted | Operations |
-|:---|:---|:---|
-| [Python](probes/string_probe.py) | Unicode code point | `len`, slicing, `upper`, `==` |
-| [JavaScript](probes/string_probe.js) | UTF-16 code unit | `length`, `split("")` and `reverse`, `slice`, `toUpperCase`, `===` |
-| [C#](probes/csharp/StringProbe.cs) | UTF-16 code unit | `Length`, `Array.Reverse`, `Substring`, `ToUpperInvariant`, `==` |
-| [C++](probes/string_probe.cpp) | Byte in the UTF-8 input | `std::string::length`, reverse byte loop, `substr`, `toupper`, `==` |
+For each string, we measured its length, reversed it with a loop, took its first three units and converted it to uppercase. We then compared S08 with S09 and S10 with S11. Each pair looks alike but uses different character codes.
 
-## Run the experiment
+| Input | Python | JavaScript | C# | C++ |
+|---|---:|---:|---:|---:|
+| Hello | 5 | 5 | 5 | 5 |
+| čćšžđ | 5 | 5 | 5 | 10 |
+| 😀 | 1 | 2 | 2 | 4 |
+| 👍🏽 | 2 | 4 | 4 | 8 |
 
-On macOS or Linux, use Bash, Python 3.9+, Node.js, a C++17 compiler and the .NET 8 SDK. No Python or npm packages are required. See the [recorded versions](results/versions.txt) for the reference environment.
+## Run the programs
+
+Use a terminal in the project folder on macOS or Linux. You need Python 3, Node.js, a C++17 compiler and the .NET 8 SDK. The commands below save a new run in `build/` and keep the original results.
 
 ```bash
-git clone https://github.com/mericaracc/cs305-string-length.git
-cd cs305-string-length
-./run_all.sh
+mkdir -p build
+python3 src/string_probe.py > build/python.txt
+node src/string_probe.js > build/javascript.txt
+c++ -std=c++17 src/string_probe.cpp -o build/string_probe
+./build/string_probe > build/cpp.txt
+dotnet build src/StringProbe.csproj -c Release -o build/csharp
+dotnet build/csharp/StringProbe.dll > build/csharp.txt
 ```
 
-The script checks the input bytes, builds and runs all four probes, validates 67 records per language and prints the path to a fresh directory under `build/`. Set `CXX=g++` or `CXX=clang++` to choose a compiler. A normal run leaves the committed evidence untouched.
+## Input and output
 
-| Task | Command |
-|:---|:---|
-| Verify the input file and its row order | `python3 tools/make_strings.py` |
-| Rebuild the original input from Unicode escapes | `python3 tools/make_strings.py --write` |
-| Check that the tables match the raw logs, using Python alone | `python3 tools/merge_results.py --check` |
-| Replace the saved evidence after a successful run | `./run_all.sh --update` |
+Keep `test_strings.txt` in UTF-8 without a byte order mark. Each line contains one ID, a tab and a nonempty string. Each ID from S01 to S13 appears once. Array position 0 is unused so S08 always goes into position 8, regardless of row order.
 
-## Evidence
+Each [Python](results/python.txt), [JavaScript](results/javascript.txt), [C#](results/csharp.txt) and [C++](results/cpp.txt) log has 67 rows. The first 65 contain the input and four measurements for each sample. The last two contain the comparisons.
 
-- [One comparison table](results/README.md) contains all 54 cross-language comparisons. The [CSV](results/all_results.csv) includes the original input observations and hexadecimal units.
-- [Raw logs](results/raw/) preserve stdout for each program. Some C++ operations produce invalid UTF-8 bytes. Use the rendered table to read these as hex escapes.
-- [Input bytes](results/input.hex) and [code points](data/README.md) distinguish sequences that look identical on screen.
-- [Findings and references](docs/analysis.md) connect the measurements to chapter 6 and the design of a 20-character name field.
-
-**Group S2-G12** · Yunus Yedek, Meriç Araç, Atacan Acar
+The [CSV](results/results_table.csv) puts the four outputs side by side. Some operations split a character. When the output cannot be displayed, the table shows its decimal codes from the last column of the raw log. The original C++ log contains invalid UTF-8 in those cases.
