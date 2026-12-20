@@ -1,4 +1,4 @@
-C# compiler Mono C# compiler version 6.13.0.0
+C# compiler 5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)
 macOS-26.7.3-arm64-arm-64bit
 CPython
 3.9.6 (default, Aug 25 2026, 21:26:21) 
@@ -13,17 +13,6 @@ Thread model: posix
 InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
 
 C++17, LC_CTYPE=C
-Mono JIT compiler version 6.13.0 (explicit/eae75e05 Mon Feb  9 23:34:33 UTC 2026)
-Copyright (C) Novell, Inc, Xamarin Inc and Contributors. www.mono-project.com
-	TLS:           __thread
-	SIGSEGV:       normal
-	Notification:  kqueue
-	Architecture:  arm64
-	Disabled:      com,shared_perfcounters
-	Misc:          softdebug 
-	Interpreter:   yes
-	LLVM:          supported, not enabled.
-	Suspend:       preemptive
-	GC:            sgen
-
+.NET SDK 10.0.405 (net10.0 Release)
 ToUpperInvariant
+Active C# runtime 10.0.16

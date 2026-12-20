@@ -48,30 +48,24 @@ def decode(lang, value):
         return ('[invalid UTF-8] ' if lang == 'C++' else '[invalid UTF-16] ') + value
 
 def run_all():
-    dotnet = os.environ.get('DOTNET','dotnet')
+    dotnet = os.environ.get('DOTNET') or shutil.which('dotnet') or str(Path.home()/'.dotnet/dotnet')
+    if not shutil.which(dotnet):
+        sys.exit('Install .NET 10 SDK or set DOTNET to its executable path.')
     compiler = os.environ.get('CXX','clang++' if shutil.which('clang++') else 'g++')
     os.environ.update(DOTNET_CLI_TELEMETRY_OPTOUT='1',DOTNET_NOLOGO='1')
     os.environ['DOTNET_CLI_HOME'] = str(OUT / '.cli')
     os.environ['DOTNET_GENERATE_ASPNET_CERTIFICATE'] = 'false'
     os.environ['DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE'] = 'true'
-    unity = Path('/Applications/Unity/Hub/Editor/6000.4.0f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge')
-    use_mono = not shutil.which(dotnet)
-    if use_mono:
-        mono = unity/'bin/mono' if unity.exists() else 'mono'
-        mcs = [mono,unity/'lib/mono/4.5/mcs.exe'] if unity.exists() else ['mcs']
-        csc_version = command(*mcs,'--version').decode().strip()
-        runtime_info = command(mono,'--version').decode()
-    else:
-        sdk_version = command(dotnet,'--version').decode().strip()
-        sdk_dirs = command(dotnet,'--list-sdks').decode().splitlines()
-        sdk_root = next(Path(line.split('[',1)[1].rstrip(']')) / sdk_version
-                        for line in sdk_dirs if line.startswith(sdk_version+' '))
-        csc_version = command(dotnet,sdk_root/'Roslyn/bincore/csc.dll','-version').decode().strip()
+    sdk_version = command(dotnet,'--version').decode().strip()
+    sdk_dirs = command(dotnet,'--list-sdks').decode().splitlines()
+    sdk_root = next(Path(line.split('[',1)[1].rstrip(']')) / sdk_version
+                    for line in sdk_dirs if line.startswith(sdk_version+' '))
+    csc_version = command(dotnet,sdk_root/'Roslyn/bincore/csc.dll','-version').decode().strip()
     versions = ['C# compiler '+csc_version,platform.platform(), platform.python_implementation(),sys.version,
                 'Python Unicode '+unicodedata.unidata_version, 'Input SHA-256 '+digest,
                 command('node','-p','JSON.stringify(process.versions)').decode(),
                 command(compiler,'--version').decode(),'C++17, LC_CTYPE=C',
-                runtime_info if use_mono else 'SDK '+sdk_version+' (net10.0 Release)', 'ToUpperInvariant']
+                '.NET SDK '+sdk_version+' (net10.0 Release)', 'ToUpperInvariant']
     (OUT/'versions.txt').write_text('\n'.join(versions),encoding='utf8')
     ref = probe('graphemes','node','src/graphemes.mjs')
     results = {'Python':probe('python',sys.executable,'src/probe.py'),
@@ -80,20 +74,15 @@ def run_all():
         tmp = Path(folder)
         exe = tmp / ('probe.exe' if os.name=='nt' else 'probe')
         command(compiler,'-std=c++17','-Wall','-Wextra','src/probe.cpp','-o',exe)
-        if use_mono:
-            assembly = tmp/'StringProbe.exe'
-            command(*mcs,'-out:'+str(assembly),'src/csharp/Program.cs')
-            results['C#'] = probe('csharp',mono,assembly)
-        else:
-            shutil.copytree('src/csharp',tmp/'csharp')
-            # No external packages are needed. Restore from an empty local source.
-            (tmp/'empty').mkdir()
-            command(dotnet,'build',tmp/'csharp/Probe.csproj','-c','Release',
-                    '--source',tmp/'empty','-o',tmp/'bin','-p:UseSharedCompilation=false')
-            runtime = command(dotnet,tmp/'bin/Probe.dll','--runtime').decode().strip()
-            with (OUT/'versions.txt').open('a', encoding='utf8') as f:
-                print('\nActive C# runtime '+runtime, file=f)
-            results['C#'] = probe('csharp',dotnet,tmp/'bin/Probe.dll')
+        shutil.copytree('src/csharp',tmp/'csharp')
+        # No external packages are needed. Restore from an empty local source.
+        (tmp/'empty').mkdir()
+        command(dotnet,'build',tmp/'csharp/Probe.csproj','-c','Release',
+                '--source',tmp/'empty','-o',tmp/'bin','-p:UseSharedCompilation=false')
+        runtime = command(dotnet,tmp/'bin/Probe.dll','--runtime').decode().strip()
+        with (OUT/'versions.txt').open('a', encoding='utf8') as f:
+            print('\nActive C# runtime '+runtime, file=f)
+        results['C#'] = probe('csharp',dotnet,tmp/'bin/Probe.dll')
         results['C++'] = probe('cpp',exe)
     return ref, results
 
