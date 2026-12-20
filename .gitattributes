@@ -2,3 +2,6 @@
 test_strings.txt -text
 results/*.txt -text -whitespace
 results/cpp.txt -diff
+
+final/data/* -text
+final/evidence/** -text

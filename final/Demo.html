@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long is this string? | CS305 S2-G12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f9ff;color:#102b48;font:17px/1.45 "Avenir Next",Arial,sans-serif}
+main{width:min(1150px,94%);margin:0 auto 40px}
+header,.actions,.summary,.options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.summary{justify-content:space-between}header{padding:24px 0 12px}
+h1{font-size:clamp(25px,3.2vw,43px);letter-spacing:-1.4px;line-height:1.15;margin:0}p{margin:0}
+select,button,input{font:inherit;color:inherit;border:1px solid #98aed1;background:white;border-radius:6px;padding:7px 12px;max-width:100%}
+button,select{cursor:pointer}button:hover{background:#dde9fe}button[aria-pressed=true]{background:#1846a8;color:white;border-color:#1846a8}
+:focus-visible{outline:3px solid #ad4e00;outline-offset:3px}
+.actions{margin-top:20px}label{font-weight:600}#entry{display:block;width:100%;margin:10px 0 18px;font:500 clamp(26px,4vw,48px) Menlo,monospace;letter-spacing:.02em;padding:15px 20px;background:#122f58;color:white;border:none}
+.options{justify-content:space-between;margin-bottom:12px}.mode{display:flex;gap:6px}small{color:#435f7f;display:block;font-size:14px}
+.line{display:grid;grid-template-columns:190px 60px minmax(0,1fr) minmax(120px,21%);gap:9px;align-items:center;padding:16px 3px;border-top:1px solid #bfcee3}
+.cells{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.cell{display:inline-block;min-width:32px;text-align:center;padding:7px 6px;background:#e7edf7;color:#3e5573;font:16px/1.35 Menlo,monospace;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.cell.chosen{background:#1846a8;color:#fff}.value{font-size:21px;overflow-wrap:anywhere;white-space:pre-wrap}.bad{color:#a62822;font-size:16px;font-weight:600}.count{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.summary{border-top:2px solid #102b48;padding:17px 0;font-size:19px}#verdict{color:#12604f}#verdict.bad{color:#a62822;font-size:19px}
+details{padding:14px 0;color:#354e71;font-size:15px}summary{cursor:pointer;font-weight:bold}details p{margin-top:8px}
+@media(max-width:760px){.line{grid-template-columns:1fr 42px minmax(96px,34%);padding:10px 2px}.cells{grid-column:1/-1;grid-row:2}.value{text-align:right}.cell{font-size:14px}.actions{gap:6px}button,select{font-size:15px}header{padding-top:16px}.summary{font-size:16px}}
+</style>
+<main>
+<header><h1>How long is this string?</h1><small>CS305 &nbsp; / &nbsp; S2-G12</small></header>
+<div class="actions"><label for="preset">Example</label><select id="preset"></select><button id="nfc" title="Compose canonical sequences">Apply NFC</button><button id="nfd" title="Decompose canonical sequences">Apply NFD</button></div>
+<div class="actions" style="margin:10px 0"><button onclick="choose(8)">1. Count a thumb</button><button onclick="choose(11);setMode(false)">2. Cut an emoji</button><button onclick="choose(13)">3. Uppercase ß</button><button onclick="choose(14)">4. Test 20</button><button onclick="choose(15)">5. Change spelling</button><button onclick="choose(16)">6. Test 21</button></div>
+<input id="entry"  aria-label="Text to measure" spellcheck="false" autocomplete="off">
+<div class="options"><div class="mode"><button id="cut" aria-pressed="true">First three</button><button id="flip" aria-pressed="false">Reverse</button></div><small id="legend"></small></div>
+<div aria-live="polite"><div id="rows"></div>
+<div class="summary"><strong id="verdict"></strong><span id="equality"></span></div></div>
+<small>Browser simulation of the indexing rules. The four programs’ measured results are in evidence/results.csv.</small>
+<section style="margin:14px 0">
+<h2 style="font-size:20px">Recorded uppercase results</h2>
+<p id="upper"></p>
+<small>From evidence/results.csv for the selected input. The live blocks above model each unit in the browser.</small>
+</section>
+<details><summary>How to read the units</summary><p>Each block is one unit. The first three rows use hexadecimal notation. The last row groups characters with Intl.Segmenter for Bosnian. A red result means that strict decoding failed. A valid result can still lose an accent or part of an emoji.</p>
+<p>Switch between NFC and NFD on T04 to change the spelling of čaj. T15 and T16 show why the same visible name can pass or fail a limit. The demo checks only the maximum length.</p></details>
+</main>
+<script>
+const recorded={"T01": "Python   HELLO   \u00b7   JavaScript   HELLO   \u00b7   C#   HELLO   \u00b7   C++   HELLO", "T02": "Python   \u010c\u0106\u0160\u017d\u0110   \u00b7   JavaScript   \u010c\u0106\u0160\u017d\u0110   \u00b7   C#   \u010c\u0106\u0160\u017d\u0110   \u00b7   C++   \u010d\u0107\u0161\u017e\u0111", "T03": "Python   \u0110OR\u0110E   \u00b7   JavaScript   \u0110OR\u0110E   \u00b7   C#   \u0110OR\u0110E   \u00b7   C++   \u0110OR\u0111E", "T04": "Python   \u010cAJ   \u00b7   JavaScript   \u010cAJ   \u00b7   C#   \u010cAJ   \u00b7   C++   \u010dAJ", "T05": "Python   C\u030cAJ   \u00b7   JavaScript   C\u030cAJ   \u00b7   C#   C\u030cAJ   \u00b7   C++   C\u030cAJ", "T06": "Python   CAF\u00c9   \u00b7   JavaScript   CAF\u00c9   \u00b7   C#   CAF\u00c9   \u00b7   C++   CAF\u00e9", "T07": "Python   CAFE\u0301   \u00b7   JavaScript   CAFE\u0301   \u00b7   C#   CAFE\u0301   \u00b7   C++   CAFE\u0301", "T08": "Python   \ud83d\ude00   \u00b7   JavaScript   \ud83d\ude00   \u00b7   C#   \ud83d\ude00   \u00b7   C++   \ud83d\ude00", "T09": "Python   \ud83d\udc4d\ud83c\udffd   \u00b7   JavaScript   \ud83d\udc4d\ud83c\udffd   \u00b7   C#   \ud83d\udc4d\ud83c\udffd   \u00b7   C++   \ud83d\udc4d\ud83c\udffd", "T10": "Python   \ud83c\udde7\ud83c\udde6   \u00b7   JavaScript   \ud83c\udde7\ud83c\udde6   \u00b7   C#   \ud83c\udde7\ud83c\udde6   \u00b7   C++   \ud83c\udde7\ud83c\udde6", "T11": "Python   \ud83d\udc69\u200d\ud83d\udcbb   \u00b7   JavaScript   \ud83d\udc69\u200d\ud83d\udcbb   \u00b7   C#   \ud83d\udc69\u200d\ud83d\udcbb   \u00b7   C++   \ud83d\udc69\u200d\ud83d\udcbb", "T12": "Python   AB\ud83d\ude00Z   \u00b7   JavaScript   AB\ud83d\ude00Z   \u00b7   C#   AB\ud83d\ude00Z   \u00b7   C++   AB\ud83d\ude00Z", "T13": "Python   AB\u010cD   \u00b7   JavaScript   AB\u010cD   \u00b7   C#   AB\u010cD   \u00b7   C++   AB\u010dD", "T14": "Python   STRASSE   \u00b7   JavaScript   STRASSE   \u00b7   C#   STRA\u00dfE   \u00b7   C++   STRA\u00dfE", "T15": "Python   AAAAAAAAAAAAAAAAAAA\u010c   \u00b7   JavaScript   AAAAAAAAAAAAAAAAAAA\u010c   \u00b7   C#   AAAAAAAAAAAAAAAAAAA\u010c   \u00b7   C++   AAAAAAAAAAAAAAAAAAA\u010d", "T16": "Python   AAAAAAAAAAAAAAAAAAAC\u030c   \u00b7   JavaScript   AAAAAAAAAAAAAAAAAAAC\u030c   \u00b7   C#   AAAAAAAAAAAAAAAAAAAC\u030c   \u00b7   C++   AAAAAAAAAAAAAAAAAAAC\u030c", "T17": "Python   AAAAAAAAAAAAAAAAAAAA\u010c   \u00b7   JavaScript   AAAAAAAAAAAAAAAAAAAA\u010c   \u00b7   C#   AAAAAAAAAAAAAAAAAAAA\u010c   \u00b7   C++   AAAAAAAAAAAAAAAAAAAA\u010d", "T18": "Python   D\u017dEM   \u00b7   JavaScript   D\u017dEM   \u00b7   C#   D\u017dEM   \u00b7   C++   D\u017eEM"};
+const tests=[["T01", "Hello", "Hello"], ["T02", "\u010d\u0107\u0161\u017e\u0111", "c\u030cc\u0301s\u030cz\u030c\u0111"], ["T03", "\u0110or\u0111e", "\u0110or\u0111e"], ["T04", "\u010daj", "c\u030caj"], ["T05", "c\u030caj", "\u010daj"], ["T06", "Caf\u00e9", "Cafe\u0301"], ["T07", "Cafe\u0301", "Caf\u00e9"], ["T08", "\ud83d\ude00", "\ud83d\ude00"], ["T09", "\ud83d\udc4d\ud83c\udffd", "\ud83d\udc4d\ud83c\udffd"], ["T10", "\ud83c\udde7\ud83c\udde6", "\ud83c\udde7\ud83c\udde6"], ["T11", "\ud83d\udc69\u200d\ud83d\udcbb", "\ud83d\udc69\u200d\ud83d\udcbb"], ["T12", "AB\ud83d\ude00Z", "AB\ud83d\ude00Z"], ["T13", "ab\u010dd", "abc\u030cd"], ["T14", "Stra\u00dfe", "Stra\u00dfe"], ["T15", "AAAAAAAAAAAAAAAAAAA\u010d", "AAAAAAAAAAAAAAAAAAAc\u030c"], ["T16", "AAAAAAAAAAAAAAAAAAAc\u030c", "AAAAAAAAAAAAAAAAAAA\u010d"], ["T17", "AAAAAAAAAAAAAAAAAAAA\u010d", "AAAAAAAAAAAAAAAAAAAAc\u030c"], ["T18", "D\u017eem", "Dz\u030cem"]], $=id=>document.getElementById(id), field=$('entry'), list=$('preset');
+const segmenter=new Intl.Segmenter('bs',{granularity:'grapheme'});
+const names=["Hello", "\u010d\u0107\u0161\u017e\u0111", "\u0110or\u0111e", "\u010daj (composed)", "c\u030caj (decomposed)", "Caf\u00e9 (composed)", "Cafe\u0301 (decomposed)", "\ud83d\ude00 Grinning face", "\ud83d\udc4d\ud83c\udffd Thumb and skin tone", "\ud83c\udde7\ud83c\udde6 Bosnia and Herzegovina", "\ud83d\udc69\u200d\ud83d\udcbb Woman technologist", "AB\ud83d\ude00Z", "ab\u010dd", "Stra\u00dfe", "19 \u00d7 A + \u010d (composed)", "19 \u00d7 A + c + caron", "20 \u00d7 A + \u010d", "D\u017eem"];
+tests.forEach(([id,s],i)=>list.add(new Option(id+'   '+names[i],i)));
+list.add(new Option('Custom text','custom'));
+let reverse=false,peer;
+function choose(i){list.value=String(i);field.value=tests[i][1];peer=tests[i][2];render()}
+function setMode(mode){reverse=mode;$('cut').setAttribute('aria-pressed',String(!mode));$('flip').setAttribute('aria-pressed',String(mode));render()}
+function el(tag,cls,t){let e=document.createElement(tag);e.className=cls;e.textContent=t;return e}
+const hex=(v,n)=>v.toString(16).toUpperCase().padStart(n,'0');
+function render(){
+ const s=field.value, root=$('rows');root.replaceChildren();
+ const sample=tests.find(t=>t[1]===s);
+ $('upper').textContent=sample?recorded[sample[0]]:'Choose an original test input to see all four results.';
+ if(s.length>1000){root.textContent='Use up to 1,000 UTF-16 units for this preview.';$('verdict').textContent=$('equality').textContent='';return}
+ const groups=Array.from(segmenter.segment(s),p=>p.segment);
+ const points=Array.from(s,c=>c.codePointAt(0));
+ const chars=s.split('').map(c=>c.charCodeAt(0));
+ const bytes=Array.from(new TextEncoder().encode(s));
+ $('legend').textContent=reverse?'Original units on the left, reversed output on the right.':'Blue blocks show the prefix. Read the result on the right.';
+ function line(label,sub,arr,fmt,decode,encoding){
+  let row=el('div','line',''), head=el('div','',''), units=el('div','cells','');
+  head.append(el('strong','',label),el('small','',sub));
+  arr.forEach((x,i)=>units.append(el('span','cell'+(reverse||i<3?' chosen':''),fmt(x))));
+  const out=reverse?[...arr].reverse():arr.slice(0,3);
+  let result;
+  try{const t=decode(out);result=el('div','value',t||'∅')}
+  catch{result=el('div','value bad','Invalid '+encoding)}
+  row.append(head,el('div','count',arr.length),units,result);root.append(row);
+ }
+ line('C++','UTF-8 bytes',bytes,v=>hex(v,2),v=>new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Uint8Array.from(v)),'UTF-8');
+ line('JavaScript and C#','UTF-16 units',chars,v=>hex(v,4),v=>{const t=String.fromCharCode(...v);encodeURIComponent(t);return t},'UTF-16');
+ line('Python','Code points',points,v=>hex(v,4),v=>String.fromCodePoint(...v));
+ line('Name field','Grapheme clusters',groups,v=>v,v=>v.join(''));
+ const n=groups.length;$('verdict').className=n>20?'bad':'';
+ $('verdict').textContent=n+' / 20 clusters · '+(n>20?'Over the limit':'Within the limit');
+ const other=peer??s.normalize('NFC');
+ $('equality').textContent=(peer==null?'Compared with NFC':'Compared with test peer')+' · Exact '+(s===other?'✓':'✗')+'   NFC '+(s.normalize()===other.normalize()?'✓':'✗');
+}
+list.onchange=()=>{if(list.value==='custom'){field.value='';peer=null;field.focus();render()}else choose(+list.value)};
+field.oninput=()=>{list.value='custom';peer=null;render()};
+$('cut').onclick=()=>setMode(false);$('flip').onclick=()=>setMode(true);
+for(const form of ['NFC','NFD'])$(form.toLowerCase()).onclick=()=>{field.value=field.value.normalize(form);render()};
+choose(11);
+</script></html>
