@@ -22,9 +22,9 @@ details{padding:14px 0;color:#354e71;font-size:15px}summary{cursor:pointer;font-
 <main>
 <header><h1>How long is this string?</h1><small>CS305 &nbsp; / &nbsp; S2-G12</small></header>
 <div class="actions"><label for="preset">Example</label><select id="preset"></select><button id="nfc" title="Compose canonical sequences">Apply NFC</button><button id="nfd" title="Decompose canonical sequences">Apply NFD</button></div>
-<div class="actions" style="margin:10px 0"><button onclick="choose('T09')">1. Count a thumb</button><button onclick="choose('T12');setMode(false)">2. Cut an emoji</button><button onclick="choose('T14')">3. Uppercase ß</button><button onclick="choose('T15')">4. Test 20</button><button onclick="choose('T16')">5. Change spelling</button><button onclick="choose('T17')">6. Test 21</button>
-<button onclick="choose('T19');setMode(false)">7. Cut a caron</button>
-<button onclick="choose('T20');setMode(false)">8. Cut a joined emoji</button></div>
+<div class="actions" style="margin:10px 0"><button onclick="choose('T04')">1. Count a thumb</button><button onclick="choose('T06');setMode(false)">2. Cut an emoji</button><button onclick="choose('T07')">3. Uppercase ß</button><button onclick="choose('T08')">4. Test 20</button><button onclick="choose('T09')">5. Change spelling</button><button onclick="choose('T10')">6. Test 21</button>
+<button onclick="choose('T11');setMode(false)">7. Cut a caron</button>
+<button onclick="choose('T12');setMode(false)">8. Cut a joined emoji</button></div>
 <input id="entry"  aria-label="Text to measure" spellcheck="false" autocomplete="off">
 <div class="options"><div class="mode"><button id="cut" aria-pressed="true">First three</button><button id="flip" aria-pressed="false">Reverse</button></div><small id="legend"></small></div>
 <div aria-live="polite"><div id="rows"></div>
@@ -36,22 +36,22 @@ details{padding:14px 0;color:#354e71;font-size:15px}summary{cursor:pointer;font-
 <small>From evidence/results.csv for the selected input. The live blocks above model each unit in the browser.</small>
 </section>
 <details><summary>How to read the units</summary><p>Each block is one unit. The first three rows use hexadecimal notation. The last row groups characters with Intl.Segmenter for Bosnian. A red result means that strict decoding failed. A valid result can still lose an accent or part of an emoji.</p>
-<p>Switch between NFC and NFD on T15 to change the encoding of the final č. T15 and T16 show why the same visible name can pass or fail a limit. The demo checks only the maximum length.</p></details>
+<p>Switch between NFC and NFD on T08 to change the encoding of the final č. T08 and T09 show why the same visible name can pass or fail a limit. The demo checks only the maximum length.</p></details>
 </main>
 <script>
 const tests = {
   T01: {"label": "Hello", "text": "Hello", "peer": "Hello", "upper": "Python   HELLO   ·   JavaScript   HELLO   ·   C#   HELLO   ·   C++   HELLO"},
   T02: {"label": "čćšžđ", "text": "čćšžđ", "peer": "čćšžđ", "upper": "Python   ČĆŠŽĐ   ·   JavaScript   ČĆŠŽĐ   ·   C#   ČĆŠŽĐ   ·   C++   čćšžđ"},
-  T08: {"label": "😀 Grinning face", "text": "😀", "peer": "😀", "upper": "Python   😀   ·   JavaScript   😀   ·   C#   😀   ·   C++   😀"},
-  T09: {"label": "👍🏽 Thumb and skin tone", "text": "👍🏽", "peer": "👍🏽", "upper": "Python   👍🏽   ·   JavaScript   👍🏽   ·   C#   👍🏽   ·   C++   👍🏽"},
-  T10: {"label": "🇧🇦 Bosnia and Herzegovina", "text": "🇧🇦", "peer": "🇧🇦", "upper": "Python   🇧🇦   ·   JavaScript   🇧🇦   ·   C#   🇧🇦   ·   C++   🇧🇦"},
-  T12: {"label": "AB😀Z", "text": "AB😀Z", "peer": "AB😀Z", "upper": "Python   AB😀Z   ·   JavaScript   AB😀Z   ·   C#   AB😀Z   ·   C++   AB😀Z"},
-  T14: {"label": "Straße", "text": "Straße", "peer": "Straße", "upper": "Python   STRASSE   ·   JavaScript   STRASSE   ·   C#   STRAßE   ·   C++   STRAßE"},
-  T15: {"label": "19 × A + č (composed)", "text": "AAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAč"},
-  T16: {"label": "19 × A + c + caron", "text": "AAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAČ"},
-  T17: {"label": "20 × A + č", "text": "AAAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAAč"},
-  T19: {"label": "Mačka (combining caron)", "text": "Mačka", "peer": "Mačka", "upper": "Python   MAČKA   ·   JavaScript   MAČKA   ·   C#   MAČKA   ·   C++   MAČKA"},
-  T20: {"label": "A👩‍💻B (joined emoji)", "text": "A👩‍💻B", "peer": "A👩‍💻B", "upper": "Python   A👩‍💻B   ·   JavaScript   A👩‍💻B   ·   C#   A👩‍💻B   ·   C++   A👩‍💻B"},
+  T03: {"label": "😀 Grinning face", "text": "😀", "peer": "😀", "upper": "Python   😀   ·   JavaScript   😀   ·   C#   😀   ·   C++   😀"},
+  T04: {"label": "👍🏽 Thumb and skin tone", "text": "👍🏽", "peer": "👍🏽", "upper": "Python   👍🏽   ·   JavaScript   👍🏽   ·   C#   👍🏽   ·   C++   👍🏽"},
+  T05: {"label": "🇧🇦 Bosnia and Herzegovina", "text": "🇧🇦", "peer": "🇧🇦", "upper": "Python   🇧🇦   ·   JavaScript   🇧🇦   ·   C#   🇧🇦   ·   C++   🇧🇦"},
+  T06: {"label": "AB😀Z", "text": "AB😀Z", "peer": "AB😀Z", "upper": "Python   AB😀Z   ·   JavaScript   AB😀Z   ·   C#   AB😀Z   ·   C++   AB😀Z"},
+  T07: {"label": "Straße", "text": "Straße", "peer": "Straße", "upper": "Python   STRASSE   ·   JavaScript   STRASSE   ·   C#   STRAßE   ·   C++   STRAßE"},
+  T08: {"label": "19 × A + č (composed)", "text": "AAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAč"},
+  T09: {"label": "19 × A + c + caron", "text": "AAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAČ"},
+  T10: {"label": "20 × A + č", "text": "AAAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAAč"},
+  T11: {"label": "Mačka (combining caron)", "text": "Mačka", "peer": "Mačka", "upper": "Python   MAČKA   ·   JavaScript   MAČKA   ·   C#   MAČKA   ·   C++   MAČKA"},
+  T12: {"label": "A👩‍💻B (joined emoji)", "text": "A👩‍💻B", "peer": "A👩‍💻B", "upper": "Python   A👩‍💻B   ·   JavaScript   A👩‍💻B   ·   C#   A👩‍💻B   ·   C++   A👩‍💻B"},
 };
 const $ = id => document.getElementById(id);
 const field = $('entry');
@@ -191,5 +191,5 @@ for (const form of ['NFC', 'NFD']) {
     render();
   };
 }
-choose('T12');
+choose('T06');
 </script></html>

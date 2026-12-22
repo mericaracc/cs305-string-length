@@ -18,11 +18,13 @@ class StringTests(unittest.TestCase):
             cls.rows = list(csv.DictReader(file))
 
     def test_archive(self):
+        expected_ids = [f"T{i:02}" for i in range(1, 13)]
+        self.assertEqual(list(dict.fromkeys(row["ID"] for row in self.rows)), expected_ids)
         self.assertEqual(len(self.rows), 48)
         self.assertEqual(OUTPUT.read_bytes(), (ROOT / 'evidence/results.csv').read_bytes())
 
     def test_caron(self):
-        rows = [row for row in self.rows if row['ID'] == 'T19']
+        rows = [row for row in self.rows if row['ID'] == 'T11']
         self.assertEqual(len(rows), 4)
         for row in rows:
             with self.subTest(language=row['Language']):
@@ -34,7 +36,7 @@ class StringTests(unittest.TestCase):
 
     def test_joined_emoji(self):
         lengths = {'Python': '5', 'JavaScript': '7', 'C#': '7', 'C++': '13'}
-        rows = [row for row in self.rows if row['ID'] == 'T20']
+        rows = [row for row in self.rows if row['ID'] == 'T12']
         self.assertCountEqual([row['Language'] for row in rows], lengths.keys())
         for row in rows:
             with self.subTest(language=row['Language']):
