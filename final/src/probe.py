@@ -1,10 +1,8 @@
 from pathlib import Path
 
 def units(text):
-    result = []
-    for ch in text:
-        result.append(f'{ord(ch):04X}')
-    return ' '.join(result)
+    return ' '.join(f'{ord(ch):04X}' for ch in text)
+
 
 for line in Path('data/cases.tsv').read_text(encoding='utf8').splitlines():
     case, s, other = line.split('\t')

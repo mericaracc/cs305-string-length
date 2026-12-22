@@ -6,10 +6,10 @@ class Program
 {
     static string Units(string s)
     {
-        string result = "";
-        foreach (char c in s)
-            result += ((int)c).ToString("X4") + " ";
-        return result.TrimEnd();
+        var units = new string[s.Length];
+        for (int i = 0; i < s.Length; i++)
+            units[i] = ((int)s[i]).ToString("X4");
+        return string.Join(" ", units);
     }
 
     static void Main(string[] args)

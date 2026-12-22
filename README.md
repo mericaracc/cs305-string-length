@@ -6,9 +6,9 @@ Yunus Yedek, Meriç Araç, Atacan Acar
 
 ## Final project
 
-[Report](final/S2-G12.pdf) · [10-case results](final/evidence/results.csv) · [Experiment files and instructions](final/) · [Offline demo](final/Demo.html)
+[12-case report](final/S2-G12.pdf) · [12-case results](final/evidence/results.csv) · [Experiment files and instructions](final/) · [Offline demo](final/Demo.html)
 
-Run `python3 final/run.py` to reproduce the four-language comparison. The final version includes 200 measurements and a grapheme reference. Download Demo.html and open it locally to explore the examples.
+Run `python3 final/run.py` to reproduce the four-language comparison. The final version includes 240 measurements and a grapheme reference. Download Demo.html and open it locally to explore the examples.
 
 ## Original 13-case experiment
 

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { cases } from './cases.mjs';
 
 function units(text) {
   const result = [];
@@ -9,9 +9,7 @@ function units(text) {
   return result.join(' ');
 }
 
-const lines = readFileSync('data/cases.tsv', 'utf8').trimEnd().split(/\r?\n/);
-for (const line of lines) {
-  const [id, s, other] = line.split('\t');
+for (const [id, s, other] of cases) {
   const reversed = s.split('').reverse().join('');
   const first = s.slice(0, 3);
   const upper = s.toUpperCase();
