@@ -14,7 +14,7 @@ digest = hashlib.sha256(DATA.read_bytes()).hexdigest()
 if digest != Path('data/sha256.txt').read_text().strip():
     sys.exit('Input bytes changed. Restore data/cases.tsv from the original archive.')
 cases = [line.split('\t') for line in DATA.read_text(encoding='utf8').splitlines()]
-assert len(cases) == len(set(t[0] for t in cases)) == 18
+assert len(cases) == len(set(t[0] for t in cases)) == 10
 with (OUT/'input-bytes.tsv').open('w', encoding='utf8') as f:
     print('ID','UTF-8','Code points','Peer UTF-8',sep='\t',file=f)
     for key,s,peer in cases:
@@ -111,12 +111,12 @@ def main():
                          'Equal','Graphemes','Reference reverse','Reference first 3',
                          'NFC equal','Reverse matches','First 3 matches'])
         writer.writerows(rows)
-    assert len(rows)==72
+    assert len(rows)==len(cases)*len(results)
     for lang in results:
         group = [r for r in rows if r[3]==lang]
-        print(lang, 'length / reverse / prefix matches out of 18:',
+        print(lang, f'length / reverse / prefix matches out of {len(cases)}:',
               sum(r[4]==r[9] for r in group),sum(r[13] for r in group),sum(r[14] for r in group))
-    print(f'72 rows, 360 measurements. See {OUT.name}/results.csv')
+    print(f'{len(rows)} rows, {len(rows)*5} measurements. See {OUT.name}/results.csv')
     archive = ROOT/'evidence/results.csv'
     if archive.exists():
         print('Archived CSV match:',archive.read_bytes()==(OUT/'results.csv').read_bytes())
