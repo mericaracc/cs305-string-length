@@ -19,7 +19,7 @@ With Python alone, run `python3 run.py --from-logs` to reconstruct replayed/resu
 
 ## Evidence
 
-Case IDs follow input order from T01 to T12. The Windows environment log retains the digest of the original input before renumbering. The current input digest is in data/sha256.txt. The environment is recorded in evidence/versions.txt and the runner output in evidence/run.txt.
+Case IDs follow input order from T01 to T12. The Windows run used the renumbered input. Its SHA-256 digest matches data/sha256.txt. The environment is recorded in evidence/versions.txt and the runner output in evidence/run.txt.
 
 Each language TSV records ID, length, reversed units, first three units, uppercase units and exact equality (1 for true). Text units are hexadecimal. The grapheme reference records ID, count, prefix, reversal and NFC equality.
 
