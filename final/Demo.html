@@ -1,195 +1,151 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How long is this string? | CS305 S2-G12</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long is this string? · CS305</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f9ff;color:#102b48;font:17px/1.45 "Avenir Next",Arial,sans-serif}
-main{width:min(1150px,94%);margin:0 auto 40px}
-header,.actions,.summary,.options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header,.summary{justify-content:space-between}header{padding:24px 0 12px}
-h1{font-size:clamp(25px,3.2vw,43px);letter-spacing:-1.4px;line-height:1.15;margin:0}p{margin:0}
-select,button,input{font:inherit;color:inherit;border:1px solid #98aed1;background:white;border-radius:6px;padding:7px 12px;max-width:100%}
-button,select{cursor:pointer}button:hover{background:#dde9fe}button[aria-pressed=true]{background:#1846a8;color:white;border-color:#1846a8}
-:focus-visible{outline:3px solid #ad4e00;outline-offset:3px}
-.actions{margin-top:20px}label{font-weight:600}#entry{display:block;width:100%;margin:10px 0 18px;font:500 clamp(26px,4vw,48px) Menlo,monospace;letter-spacing:.02em;padding:15px 20px;background:#122f58;color:white;border:none}
-.options{justify-content:space-between;margin-bottom:12px}.mode{display:flex;gap:6px}small{color:#435f7f;display:block;font-size:14px}
-.line{display:grid;grid-template-columns:190px 60px minmax(0,1fr) minmax(120px,21%);gap:9px;align-items:center;padding:16px 3px;border-top:1px solid #bfcee3}
-.cells{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.cell{display:inline-block;min-width:32px;text-align:center;padding:7px 6px;background:#e7edf7;color:#3e5573;font:16px/1.35 Menlo,monospace;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
-.cell.chosen{background:#1846a8;color:#fff}.value{font-size:21px;overflow-wrap:anywhere;white-space:pre-wrap}.bad{color:#a62822;font-size:16px;font-weight:600}.count{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
-.summary{border-top:2px solid #102b48;padding:17px 0;font-size:19px}#verdict{color:#12604f}#verdict.bad{color:#a62822;font-size:19px}
-details{padding:14px 0;color:#354e71;font-size:15px}summary{cursor:pointer;font-weight:bold}details p{margin-top:8px}
-@media(max-width:760px){.line{grid-template-columns:1fr 42px minmax(96px,34%);padding:10px 2px}.cells{grid-column:1/-1;grid-row:2}.value{text-align:right}.cell{font-size:14px}.actions{gap:6px}button,select{font-size:15px}header{padding-top:16px}.summary{font-size:16px}}
+* { box-sizing: border-box }
+body { margin: 0; background: #faf9f6; color: #202e2b; font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 900px; margin: auto; padding: 44px 24px }
+header { border-bottom: 2px solid #224b40; padding-bottom: 20px }
+h1,h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.15 }
+h1 { margin: 5px 0 0; font-size: clamp(34px,5vw,50px) }
+h2 { margin: 26px 0 12px; font-size: 27px }
+small, footer, .muted { color: #53645d }
+.controls { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; margin: 25px 0 }
+label { font-weight: 600; display: block }
+select,input,button { font: inherit; color: inherit; background: white; border: 1px solid #9caea4; border-radius: 5px; padding: 9px 12px }
+select,input { display: block; width: 100%; margin-top: 6px; min-height: 46px }
+button,summary,select { cursor: pointer }
+:focus-visible { outline: 3px solid #277258; outline-offset: 2px }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; background: white }
+th,td { text-align: left; padding: 12px; border-bottom: 1px solid #d3ddd6; overflow-wrap: anywhere }
+thead th { background: #e5eee8; font-size: 14px }
+thead th:first-child { width: 29% }
+thead th:nth-child(2) { width: 13% }
+td { white-space: pre-wrap }
+td:nth-child(2) { font-weight: 700; font-variant-numeric: tabular-nums }
+th small { display: block; font-size: 13px; font-weight: 400 }
+tbody tr:last-child { background: #f0f5ef }
+.invalid { color: #973c23 }
+#limit { padding: 9px 0; font-weight: 600 }
+details { border-top: 1px solid #becbc3; padding: 12px 0 }
+summary { font-weight: 600 }
+dl { display: grid; grid-template-columns: minmax(90px,1fr) 3fr; gap: 5px 12px }
+dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap }
+footer { margin-top: 18px; font-size: 14px } a { color: #235c46 }
+@media(max-width:600px){ main{padding:22px 12px}.controls{grid-template-columns:1fr;gap:10px}th,td{padding:8px 5px;font-size:14px}thead th{font-size:12px} }
 </style>
-<main>
-<header><h1>How long is this string?</h1><small>CS305 &nbsp; / &nbsp; S2-G12</small></header>
-<div class="actions"><label for="preset">Example</label><select id="preset"></select><button id="nfc" title="Compose canonical sequences">Apply NFC</button><button id="nfd" title="Decompose canonical sequences">Apply NFD</button></div>
-<div class="actions" style="margin:10px 0"><button onclick="choose('T04')">1. Count a thumb</button><button onclick="choose('T06');setMode(false)">2. Cut an emoji</button><button onclick="choose('T07')">3. Uppercase ß</button><button onclick="choose('T08')">4. Test 20</button><button onclick="choose('T09')">5. Change spelling</button><button onclick="choose('T10')">6. Test 21</button>
-<button onclick="choose('T11');setMode(false)">7. Cut a caron</button>
-<button onclick="choose('T12');setMode(false)">8. Cut a joined emoji</button></div>
-<input id="entry"  aria-label="Text to measure" spellcheck="false" autocomplete="off">
-<div class="options"><div class="mode"><button id="cut" aria-pressed="true">First three</button><button id="flip" aria-pressed="false">Reverse</button></div><small id="legend"></small></div>
-<div aria-live="polite"><div id="rows"></div>
-<div class="summary"><strong id="verdict"></strong><span id="equality"></span></div></div>
-<small>Browser simulation of the indexing rules. The four programs’ measured results are in evidence/results.csv.</small>
-<section style="margin:14px 0">
-<h2 style="font-size:20px">Recorded uppercase results</h2>
-<p id="upper"></p>
-<small>From evidence/results.csv for the selected input. The live blocks above model each unit in the browser.</small>
-</section>
-<details><summary>How to read the units</summary><p>Each block is one unit. The first three rows use hexadecimal notation. The last row groups characters with Intl.Segmenter for Bosnian. A red result means that strict decoding failed. A valid result can still lose an accent or part of an emoji.</p>
-<p>Switch between NFC and NFD on T08 to change the encoding of the final č. T08 and T09 show why the same visible name can pass or fail a limit. The demo checks only the maximum length.</p></details>
+</head>
+<body><main>
+<header><small>CS305 · Programming Languages</small><h1>How long is this string?</h1></header>
+<div class="controls">
+<label for="preset">Choose an example<select id="preset"></select></label>
+<label for="entry">Or type your own text<input id="entry" autocomplete="off" spellcheck="false"></label>
+</div>
+<h2>Compare results</h2>
+<table aria-label="String measurements"><thead><tr><th>Language</th><th>Length</th><th>First three units</th><th>Reversed</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="limit" role="status"></p>
+<details><summary>Compare spellings and normalization</summary>
+<p>Comparison text: <strong id="peer"></strong></p><p id="equality"></p>
+<button id="nfc">Apply NFC</button> <button id="nfd">Apply NFD</button>
+</details>
+<details><summary>Uppercase results</summary><p class="muted">Recorded by the four programs for the original examples.</p><dl id="upper"></dl></details>
+<details><summary>Inspect the units</summary><dl id="units"></dl></details>
+<footer>The table models string operations in your browser. <a href="evidence/results.csv" download>Download the measured results (CSV)</a></footer>
 </main>
 <script>
 const tests = {
-  T01: {"label": "Hello", "text": "Hello", "peer": "Hello", "upper": "Python   HELLO   ·   JavaScript   HELLO   ·   C#   HELLO   ·   C++   HELLO"},
-  T02: {"label": "čćšžđ", "text": "čćšžđ", "peer": "čćšžđ", "upper": "Python   ČĆŠŽĐ   ·   JavaScript   ČĆŠŽĐ   ·   C#   ČĆŠŽĐ   ·   C++   čćšžđ"},
-  T03: {"label": "😀 Grinning face", "text": "😀", "peer": "😀", "upper": "Python   😀   ·   JavaScript   😀   ·   C#   😀   ·   C++   😀"},
-  T04: {"label": "👍🏽 Thumb and skin tone", "text": "👍🏽", "peer": "👍🏽", "upper": "Python   👍🏽   ·   JavaScript   👍🏽   ·   C#   👍🏽   ·   C++   👍🏽"},
-  T05: {"label": "🇧🇦 Bosnia and Herzegovina", "text": "🇧🇦", "peer": "🇧🇦", "upper": "Python   🇧🇦   ·   JavaScript   🇧🇦   ·   C#   🇧🇦   ·   C++   🇧🇦"},
-  T06: {"label": "AB😀Z", "text": "AB😀Z", "peer": "AB😀Z", "upper": "Python   AB😀Z   ·   JavaScript   AB😀Z   ·   C#   AB😀Z   ·   C++   AB😀Z"},
-  T07: {"label": "Straße", "text": "Straße", "peer": "Straße", "upper": "Python   STRASSE   ·   JavaScript   STRASSE   ·   C#   STRAßE   ·   C++   STRAßE"},
-  T08: {"label": "19 × A + č (composed)", "text": "AAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAč"},
-  T09: {"label": "19 × A + c + caron", "text": "AAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAČ"},
-  T10: {"label": "20 × A + č", "text": "AAAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAAč", "upper": "Python   AAAAAAAAAAAAAAAAAAAAČ   ·   JavaScript   AAAAAAAAAAAAAAAAAAAAČ   ·   C#   AAAAAAAAAAAAAAAAAAAAČ   ·   C++   AAAAAAAAAAAAAAAAAAAAč"},
-  T11: {"label": "Mačka (combining caron)", "text": "Mačka", "peer": "Mačka", "upper": "Python   MAČKA   ·   JavaScript   MAČKA   ·   C#   MAČKA   ·   C++   MAČKA"},
-  T12: {"label": "A👩‍💻B (joined emoji)", "text": "A👩‍💻B", "peer": "A👩‍💻B", "upper": "Python   A👩‍💻B   ·   JavaScript   A👩‍💻B   ·   C#   A👩‍💻B   ·   C++   A👩‍💻B"},
+  T01: {"label": "Hello", "text": "Hello", "peer": "Hello", "upper": {"Python": "HELLO", "JavaScript": "HELLO", "C#": "HELLO", "C++": "HELLO"}},
+  T02: {"label": "čćšžđ", "text": "čćšžđ", "peer": "čćšžđ", "upper": {"Python": "ČĆŠŽĐ", "JavaScript": "ČĆŠŽĐ", "C#": "ČĆŠŽĐ", "C++": "čćšžđ"}},
+  T03: {"label": "😀 Grinning face", "text": "😀", "peer": "😀", "upper": {"Python": "😀", "JavaScript": "😀", "C#": "😀", "C++": "😀"}},
+  T04: {"label": "👍🏽 Thumb and skin tone", "text": "👍🏽", "peer": "👍🏽", "upper": {"Python": "👍🏽", "JavaScript": "👍🏽", "C#": "👍🏽", "C++": "👍🏽"}},
+  T05: {"label": "🇧🇦 Bosnia and Herzegovina", "text": "🇧🇦", "peer": "🇧🇦", "upper": {"Python": "🇧🇦", "JavaScript": "🇧🇦", "C#": "🇧🇦", "C++": "🇧🇦"}},
+  T06: {"label": "AB😀Z", "text": "AB😀Z", "peer": "AB😀Z", "upper": {"Python": "AB😀Z", "JavaScript": "AB😀Z", "C#": "AB😀Z", "C++": "AB😀Z"}},
+  T07: {"label": "Straße", "text": "Straße", "peer": "Straße", "upper": {"Python": "STRASSE", "JavaScript": "STRASSE", "C#": "STRAßE", "C++": "STRAßE"}},
+  T08: {"label": "19 × A + č (composed)", "text": "AAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAč", "upper": {"Python": "AAAAAAAAAAAAAAAAAAAČ", "JavaScript": "AAAAAAAAAAAAAAAAAAAČ", "C#": "AAAAAAAAAAAAAAAAAAAČ", "C++": "AAAAAAAAAAAAAAAAAAAč"}},
+  T09: {"label": "19 × A + c + caron", "text": "AAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAč", "upper": {"Python": "AAAAAAAAAAAAAAAAAAAČ", "JavaScript": "AAAAAAAAAAAAAAAAAAAČ", "C#": "AAAAAAAAAAAAAAAAAAAČ", "C++": "AAAAAAAAAAAAAAAAAAAČ"}},
+  T10: {"label": "20 × A + č", "text": "AAAAAAAAAAAAAAAAAAAAč", "peer": "AAAAAAAAAAAAAAAAAAAAč", "upper": {"Python": "AAAAAAAAAAAAAAAAAAAAČ", "JavaScript": "AAAAAAAAAAAAAAAAAAAAČ", "C#": "AAAAAAAAAAAAAAAAAAAAČ", "C++": "AAAAAAAAAAAAAAAAAAAAč"}},
+  T11: {"label": "Mačka (combining caron)", "text": "Mačka", "peer": "Mačka", "upper": {"Python": "MAČKA", "JavaScript": "MAČKA", "C#": "MAČKA", "C++": "MAČKA"}},
+  T12: {"label": "A👩‍💻B (joined emoji)", "text": "A👩‍💻B", "peer": "A👩‍💻B", "upper": {"Python": "A👩‍💻B", "JavaScript": "A👩‍💻B", "C#": "A👩‍💻B", "C++": "A👩‍💻B"}},
 };
-const $ = id => document.getElementById(id);
-const field = $('entry');
-const list = $('preset');
-const segmenter = new Intl.Segmenter('bs', { granularity: 'grapheme' });
-for (const [id, test] of Object.entries(tests)) {
-  list.add(new Option(id + '   ' + test.label, id));
+
+const byId = id => document.getElementById(id);
+const entry = byId('entry');
+const preset = byId('preset');
+const segmenter = new Intl.Segmenter('bs', {granularity:'grapheme'});
+const decoder = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});
+let peer;
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
 }
-list.add(new Option('Custom text', 'custom'));
-let reverse = false, peer;
-
-function choose(id) {
-  list.value = id;
-  field.value = tests[id].text;
-  peer = tests[id].peer;
-  render();
+function pair(id, label, value) {
+  byId(id).append(element('dt', label), element('dd', value));
 }
-
-function setMode(isReverse) {
-  reverse = isReverse;
-  $('cut').setAttribute('aria-pressed', String(!reverse));
-  $('flip').setAttribute('aria-pressed', String(reverse));
-  render();
-}
-
-function createElement(tag, className, text = '') {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
-}
-
-function hex(value, width) {
-  return value.toString(16).toUpperCase().padStart(width, '0');
-}
-
-function decodeBytes(bytes) {
-  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
-  return decoder.decode(Uint8Array.from(bytes));
-}
-
-function decodeUTF16(units) {
-  const text = String.fromCharCode(...units);
-  // A lone surrogate makes encodeURIComponent throw a URIError.
-  encodeURIComponent(text);
-  return text;
-}
-
-function addRow(label, description, units, formatUnit, decode, encoding) {
-  const row = createElement('div', 'line');
-  const heading = createElement('div', '');
-  const cells = createElement('div', 'cells');
-  heading.append(createElement('strong', '', label), createElement('small', '', description));
-
-  units.forEach((unit, index) => {
-    const selected = reverse || index < 3;
-    cells.append(createElement('span', selected ? 'cell chosen' : 'cell', formatUnit(unit)));
-  });
-
-  const output = reverse ? [...units].reverse() : units.slice(0, 3);
-  const result = createElement('div', 'value');
-  try {
-    result.textContent = decode(output) || '∅';
-  } catch (error) {
-    if (!encoding) throw error;
-    result.classList.add('bad');
-    result.textContent = 'Invalid ' + encoding;
+function compare(language, unit, values, decode, invalid, format) {
+  const tr = document.createElement('tr');
+  const heading = element('th', language);
+  heading.scope = 'row';
+  heading.append(element('small', unit));
+  tr.append(heading, element('td', values.length));
+  for (const slice of [values.slice(0,3), values.slice().reverse()]) {
+    const cell = document.createElement('td');
+    try { cell.textContent = decode(slice) || '∅'; }
+    catch { cell.textContent = invalid; cell.className = 'invalid'; }
+    tr.append(cell);
   }
-  row.append(heading, createElement('div', 'count', units.length), cells, result);
-  $('rows').append(row);
+  byId('rows').append(tr);
+  pair('units', unit, values.map(format).join(' ') || '∅');
 }
-
-function showSummary(text, graphemeCount) {
-  const overLimit = graphemeCount > 20;
-  $('verdict').className = overLimit ? 'bad' : '';
-  $('verdict').textContent = graphemeCount + ' / 20 clusters · ' +
-    (overLimit ? 'Over the limit' : 'Within the limit');
-
-  const normalized = text.normalize('NFC');
-  const other = peer ?? normalized;
-  const comparison = peer == null ? 'Compared with NFC' : 'Compared with test peer';
-  const exact = text === other;
-  const equivalent = normalized === other.normalize('NFC');
-  $('equality').textContent = comparison + ' · Exact ' + (exact ? '✓' : '✗') +
-    '   NFC ' + (equivalent ? '✓' : '✗');
-}
-
+function hex(n, width) { return n.toString(16).toUpperCase().padStart(width,'0'); }
 function render() {
-  const text = field.value;
-  $('rows').replaceChildren();
-  const sample = Object.values(tests).find(test => test.text === text);
-  $('upper').textContent = sample ? sample.upper : 'Choose an original test input to see all four results.';
-  if (text.length > 1000) {
-    $('rows').textContent = 'Use up to 1,000 UTF-16 units for this preview.';
-    $('verdict').textContent = '';
-    $('equality').textContent = '';
+  const s = entry.value;
+  for (const id of ['rows','units','upper','peer','equality']) byId(id).replaceChildren();
+  if (s.length > 1000) {
+    byId('limit').textContent = 'Shorten the text to 1,000 UTF-16 units to see results.';
     return;
   }
-
-  $('legend').textContent = reverse
-    ? 'Original units on the left, reversed output on the right.'
-    : 'Blue blocks show the prefix. Read the result on the right.';
-  const bytes = Array.from(new TextEncoder().encode(text));
-  const utf16 = text.split('').map(unit => unit.charCodeAt(0));
-  const points = Array.from(text, character => character.codePointAt(0));
-  const groups = Array.from(segmenter.segment(text), part => part.segment);
-
-  addRow('C++', 'UTF-8 bytes', bytes, byte => hex(byte, 2), decodeBytes, 'UTF-8');
-  addRow('JavaScript and C#', 'UTF-16 units', utf16, unit => hex(unit, 4), decodeUTF16, 'UTF-16');
-  addRow('Python', 'Code points', points, point => hex(point, 4), values => String.fromCodePoint(...values));
-  addRow('Name field', 'Grapheme clusters', groups, group => group, values => values.join(''));
-  showSummary(text, groups.length);
+  const points = Array.from(s);
+  const units = s.split('');
+  const bytes = Array.from(new TextEncoder().encode(s));
+  const groups = Array.from(segmenter.segment(s), part => part.segment);
+  const join = a => a.join('');
+  compare('Python','Code points',points,join,'',c=>hex(c.codePointAt(0),4));
+  compare('JavaScript / C#','UTF-16 units',units,a=>{
+    const value = join(a);
+    encodeURIComponent(value); // Throws for an unpaired surrogate.
+    return value;
+  },'Invalid UTF-16',c=>hex(c.charCodeAt(0),4));
+  compare('C++','UTF-8 bytes',bytes,a=>decoder.decode(Uint8Array.from(a)),'Invalid UTF-8',n=>hex(n,2));
+  compare('Name field','Grapheme clusters',groups,join,'',g=>JSON.stringify(g));
+  byId('limit').textContent = 'Name limit: '+groups.length+' / 20 clusters · '+(groups.length>20?'Over the limit':'Within the limit');
+  const other = peer ?? s.normalize('NFC');
+  byId('peer').textContent = other || '∅';
+  byId('equality').textContent = 'Exact match: '+(s===other?'yes':'no')+' · Match after NFC: '+(s.normalize('NFC')===other.normalize('NFC')?'yes':'no');
+  const sample = Object.values(tests).find(t=>t.text===s);
+  if (sample) {
+    for (const [language,value] of Object.entries(sample.upper)) pair('upper',language,value);
+  } else { pair('upper','Custom text','Choose a test example to see recorded uppercase results.'); }
 }
-
-list.onchange = () => {
-  if (list.value !== 'custom') {
-    choose(list.value);
-    return;
-  }
-  field.value = '';
-  peer = null;
-  field.focus();
+function choose(id) {
+  preset.value=id;
+  const test=tests[id];
+  entry.value=test?.text ?? '';
+  peer=test?.peer;
+  render();
+}
+for (const [id,test] of Object.entries(tests)) preset.add(new Option(id+' · '+test.label,id));
+preset.add(new Option('Custom text','custom'));
+preset.onchange=()=>{choose(preset.value); if(preset.value==='custom') entry.focus();};
+entry.oninput=()=>{preset.value='custom';peer=undefined;render();};
+for (const form of ['NFC','NFD']) byId(form.toLowerCase()).onclick=()=>{
+  entry.value=entry.value.normalize(form);
+  if (tests[preset.value]?.text!==entry.value) preset.value='custom';
   render();
 };
-
-field.oninput = () => {
-  list.value = 'custom';
-  peer = null;
-  render();
-};
-
-$('cut').onclick = () => setMode(false);
-$('flip').onclick = () => setMode(true);
-for (const form of ['NFC', 'NFD']) {
-  $(form.toLowerCase()).onclick = () => {
-    field.value = field.value.normalize(form);
-    render();
-  };
-}
-choose('T06');
-</script></html>
+choose('T04');
+</script>
+</body></html>
