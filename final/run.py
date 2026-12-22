@@ -34,7 +34,7 @@ def command(*args):
         print(err.stdout.decode('utf8','replace'), file=sys.stderr)
         raise
 
-def probe(name,*cmd):
+def get_results(name,*cmd):
     raw = (ROOT/'evidence'/f'{name}.tsv').read_bytes() if replay else command(*cmd)
     (OUT/f'{name}.tsv').write_bytes(raw)
     rows = [line.split('\t') for line in raw.decode('utf8').splitlines()]
@@ -96,26 +96,26 @@ def run_all():
                 version, ' '.join(flags), 'C++17, LC_CTYPE=C',
                 '.NET SDK '+sdk_version+' (net10.0 Release)', 'ToUpperInvariant']
     (OUT/'versions.txt').write_text('\n'.join(versions),encoding='utf8')
-    ref = probe('graphemes','node','src/graphemes.mjs')
-    results = {'Python':probe('python',sys.executable,'src/probe.py'),
-               'JavaScript':probe('javascript','node','src/probe.mjs')}
+    ref = get_results('graphemes','node','src/graphemes.mjs')
+    results = {'Python':get_results('python',sys.executable,'src/string_test.py'),
+               'JavaScript':get_results('javascript','node','src/string_test.mjs')}
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder)
-        exe = tmp / ('probe.exe' if os.name=='nt' else 'probe')
+        exe = tmp / ('string_test.exe' if os.name=='nt' else 'string_test')
         if msvc:
-            command(compiler, '/nologo', *flags, 'src/probe.cpp', f'/Fo{tmp / "probe.obj"}', f'/Fe{exe}')
+            command(compiler, '/nologo', *flags, 'src/string_test.cpp', f'/Fo{tmp / "string_test.obj"}', f'/Fe{exe}')
         else:
-            command(compiler, *flags, 'src/probe.cpp', '-o', exe)
+            command(compiler, *flags, 'src/string_test.cpp', '-o', exe)
         shutil.copytree('src/csharp',tmp/'csharp')
         # No external packages are needed. Restore from an empty local source.
         (tmp/'empty').mkdir()
-        command(dotnet,'build',tmp/'csharp/Probe.csproj','-c','Release',
+        command(dotnet,'build',tmp/'csharp/StringTest.csproj','-c','Release',
                 '--source',tmp/'empty','-o',tmp/'bin','-p:UseSharedCompilation=false')
-        runtime = command(dotnet,tmp/'bin/Probe.dll','--runtime').decode().strip()
+        runtime = command(dotnet,tmp/'bin/StringTest.dll','--runtime').decode().strip()
         with (OUT/'versions.txt').open('a', encoding='utf8') as f:
             print('\nActive C# runtime '+runtime, file=f)
-        results['C#'] = probe('csharp',dotnet,tmp/'bin/Probe.dll')
-        results['C++'] = probe('cpp',exe)
+        results['C#'] = get_results('csharp',dotnet,tmp/'bin/StringTest.dll')
+        results['C++'] = get_results('cpp',exe)
     return ref, results
 
 def expected_length(lang, text):
@@ -128,10 +128,10 @@ def expected_length(lang, text):
 
 def main():
     if replay:
-        print('Rebuilding the table from saved logs. No probes will run.')
-        ref = probe('graphemes')
-        results = {'Python': probe('python'), 'JavaScript': probe('javascript'),
-                   'C#': probe('csharp'), 'C++': probe('cpp')}
+        print('Rebuilding the table from saved logs. No test programs will run.')
+        ref = get_results('graphemes')
+        results = {'Python': get_results('python'), 'JavaScript': get_results('javascript'),
+                   'C#': get_results('csharp'), 'C++': get_results('cpp')}
     else:
         ref, results = run_all()
 

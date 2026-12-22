@@ -1,4 +1,4 @@
-import { cases } from './cases.mjs';
+import { cases } from './read_cases.mjs';
 
 const segmenter = new Intl.Segmenter('bs', { granularity: 'grapheme' });
 for (const [id, s, other] of cases) {

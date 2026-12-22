@@ -15,7 +15,7 @@ python test_results.py
 python run.py --from-logs
 ~~~
 
-With Python alone, run `python3 run.py --from-logs` to reconstruct replayed/results.csv from the saved logs without executing the probes.
+With Python alone, run `python3 run.py --from-logs` to reconstruct replayed/results.csv from the saved logs without running the test programs.
 
 ## Evidence
 

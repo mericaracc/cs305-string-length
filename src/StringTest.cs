@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 
-class StringProbe
+class StringTest
 {
     static void Show(string id, string operation, string text)
     {

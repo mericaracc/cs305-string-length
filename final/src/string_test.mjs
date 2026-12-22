@@ -1,4 +1,4 @@
-import { cases } from './cases.mjs';
+import { cases } from './read_cases.mjs';
 
 function units(text) {
   const result = [];

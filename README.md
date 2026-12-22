@@ -19,7 +19,7 @@ What does each language count as one element of a string, and how does that affe
 
 ## Experiment
 
-We used the same 13 strings in [Python](src/string_probe.py), [JavaScript](src/string_probe.js), [C#](src/StringProbe.cs) and [C++](src/string_probe.cpp).
+We used the same 13 strings in [Python](src/string_test.py), [JavaScript](src/string_test.js), [C#](src/StringTest.cs) and [C++](src/string_test.cpp).
 
 For each string, we measured its length, reversed it with a loop, took its first three units and converted it to uppercase. We then compared S08 with S09 and S10 with S11. Each pair looks alike but uses different character codes.
 
@@ -36,12 +36,12 @@ Use a terminal in the project folder on macOS or Linux. You need Python 3, Node.
 
 ```bash
 mkdir -p build
-python3 src/string_probe.py > build/python.txt
-node src/string_probe.js > build/javascript.txt
-c++ -std=c++17 src/string_probe.cpp -o build/string_probe
-./build/string_probe > build/cpp.txt
-dotnet build src/StringProbe.csproj -c Release -o build/csharp
-dotnet build/csharp/StringProbe.dll > build/csharp.txt
+python3 src/string_test.py > build/python.txt
+node src/string_test.js > build/javascript.txt
+c++ -std=c++17 src/string_test.cpp -o build/string_test
+./build/string_test > build/cpp.txt
+dotnet build src/StringTest.csproj -c Release -o build/csharp
+dotnet build/csharp/StringTest.dll > build/csharp.txt
 ```
 
 ## Input and output
