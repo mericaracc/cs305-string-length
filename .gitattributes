@@ -5,3 +5,4 @@ results/cpp.txt -diff
 
 final/data/* -text
 final/evidence/** -text
+option-a/cases.tsv -text

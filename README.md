@@ -4,6 +4,10 @@ CS305 · Project 5 · S2-G12
 
 Yunus Yedek, Meriç Araç, Atacan Acar
 
+## Option A for review
+
+[Run the four standalone programs](option-a/) on the same 12 inputs. Each program prints 12 rows. Compare them with the [single results table](option-a/results.csv).
+
 ## Final project
 
 [12-case report](final/S2-G12.pdf) · [12-case results](final/evidence/results.csv) · [Experiment files and instructions](final/) · [Offline demo](final/Demo.html)
