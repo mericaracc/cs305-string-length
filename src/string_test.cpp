@@ -1,68 +1,47 @@
-#include <iostream>
-#include <fstream>
-#include <string>
+#include <algorithm>
 #include <cctype>
+#include <clocale>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
 using namespace std;
 
-void show(string id, string operation, string text) {
-    cout << id << '\t' << operation << '\t' << text << '\t';
-    for (int i = 0; i < (int)text.length(); i++) {
-        unsigned char byte = text[i];
-        cout << (int)byte << " ";
+string units(const string& s) {
+    ostringstream out;
+    out << hex << uppercase << setfill('0');
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (i > 0) out << ' ';
+        unsigned char byte = s[i];
+        out << setw(2) << static_cast<int>(byte);
     }
-    cout << endl;
-}
-
-void measure(string id, string text) {
-    string reverse = "";
-    for (int i = (int)text.length() - 1; i >= 0; i--) {
-        reverse += text[i];
-    }
-
-    string upper = text;
-    for (int i = 0; i < (int)text.length(); i++) {
-        unsigned char byte = text[i];
-        upper[i] = (char)toupper(byte);
-    }
-
-    show(id, "input", text);
-    cout << id << "\tlength\t" << text.length() << endl;
-    show(id, "reverse", reverse);
-    show(id, "first3", text.substr(0, 3));
-    show(id, "upper", upper);
+    return out.str();
 }
 
 int main() {
-    string ids[] = {"", "S01", "S02", "S03", "S04", "S05", "S06", "S07",
-                    "S08", "S09", "S10", "S11", "S12", "S13"};
-    string texts[14];
-    ifstream file("test_strings.txt");
+    setlocale(LC_CTYPE, "C");
+    ifstream file("data/cases.tsv", ios::binary);
+    if (!file) return 1;
     string line;
-    int count = 0;
-
     while (getline(file, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();
-        if (line.empty()) continue;
-
-        // Each row starts with an ID like S08 followed by a tab.
-        int i = 1;
-        while (i <= 13 && ids[i] != line.substr(0, 3)) i++;
-        if (i > 13 || line.length() < 5 || line[3] != '\t' ||
-            line.find('\t', 4) != string::npos || texts[i] != "") {
-            cerr << "Invalid or repeated row: " << line << endl;
-            return 1;
+        istringstream in(line);
+        string id, s, other;
+        getline(in, id, '\t');
+        getline(in, s, '\t');
+        getline(in, other);
+        string rev = s, upper = s;
+        reverse(rev.begin(), rev.end());
+        for (char& c : upper) {
+            unsigned char byte = static_cast<unsigned char>(c);
+            c = static_cast<char>(toupper(byte));
         }
-        texts[i] = line.substr(4);
-        count++;
+        string first = s.substr(0, 3);
+        bool equal = s == other;
+        cout << id << '\t' << s.size() << '\t' << units(rev) << '\t'
+                  << units(first) << '\t' << units(upper) << '\t'
+                  << equal << '\n';
     }
-
-    if (count != 13) {
-        cerr << "Check test_strings.txt for missing input." << endl;
-        return 1;
-    }
-    for (int i = 1; i <= 13; i++) measure(ids[i], texts[i]);
-
-    cout << "S08=S09\tcompare\t" << (texts[8] == texts[9] ? "true" : "false") << endl;
-    cout << "S10=S11\tcompare\t" << (texts[10] == texts[11] ? "true" : "false") << endl;
     return 0;
 }

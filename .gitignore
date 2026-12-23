@@ -1,11 +1,7 @@
-/build/
+/my-run/
 **/bin/
 **/obj/
 __pycache__/
-*.pyc
 .DS_Store
 .vscode/
 .idea/
-
-/final/my-run/
-/final/replayed/

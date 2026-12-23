@@ -1,53 +1,23 @@
-# How long is this string?
+# CS305 Project 5 — How long is this string?
 
-CS305 · Project 5 · S2-G12
+S2-G12 · Atacan Acar, Meriç Araç, Yunus Yedek
 
-Yunus Yedek, Meriç Araç, Atacan Acar
+[S2-G12.pdf](S2-G12.pdf) describes the experiment. [results.csv](evidence/results.csv) contains the 240 measurements for 12 inputs in Python, JavaScript, C# and C++. Open [Demo.html](Demo.html) offline to explore the examples. The demo models string operations in JavaScript and uses recorded uppercase results.
 
-## Final project
+## Run on Windows
 
-[12-case report](final/S2-G12.pdf) · [12-case results](final/evidence/results.csv) · [Experiment files and instructions](final/) · [Offline demo](final/Demo.html)
+Use the x64 Native Tools Command Prompt for Visual Studio with MSVC, Python 3.9+, Node.js with Intl.Segmenter, a .NET SDK with the net10.0 targeting pack and the .NET 10 runtime. From the folder containing this README run
 
-Run `python3 final/run.py` to reproduce the four-language comparison. The final version includes 240 measurements and a grapheme reference. Download Demo.html and open it locally to explore the examples.
-
-## Original 13-case experiment
-
-**Research question**
-What does each language count as one element of a string, and how does that affect text such as Bosnian names?
-
-[Results table](results/results_table.csv) · [Analysis](analysis.md) · [Test strings](test_strings.txt) · [Versions](results/versions.txt)
-
-## Experiment
-
-We used the same 13 strings in [Python](src/string_test.py), [JavaScript](src/string_test.js), [C#](src/StringTest.cs) and [C++](src/string_test.cpp).
-
-For each string, we measured its length, reversed it with a loop, took its first three units and converted it to uppercase. We then compared S08 with S09 and S10 with S11. Each pair looks alike but uses different character codes.
-
-| Input | Python | JavaScript | C# | C++ |
-|---|---:|---:|---:|---:|
-| Hello | 5 | 5 | 5 | 5 |
-| čćšžđ | 5 | 5 | 5 | 10 |
-| 😀 | 1 | 2 | 2 | 4 |
-| 👍🏽 | 2 | 4 | 4 | 8 |
-
-## Run the programs
-
-Use a terminal in the project folder on macOS or Linux. You need Python 3, Node.js, a C++17 compiler and the .NET 8 SDK. The commands below save a new run in `build/` and keep the original results.
-
-```bash
-mkdir -p build
-python3 src/string_test.py > build/python.txt
-node src/string_test.js > build/javascript.txt
-c++ -std=c++17 src/string_test.cpp -o build/string_test
-./build/string_test > build/cpp.txt
-dotnet build src/StringTest.csproj -c Release -o build/csharp
-dotnet build/csharp/StringTest.dll > build/csharp.txt
+```bat
+python run.py
 ```
 
-## Input and output
+The runner checks the SHA-256 of data/cases.tsv before running the programs in src/. It writes fresh logs, versions and the combined table to my-run/. The last line should read `Archived CSV match: True`.
 
-Keep `test_strings.txt` in UTF-8 without a byte order mark. Each line contains one ID, a tab and a nonempty string. Each ID from S01 to S13 appears once. Array position 0 is unused so S08 always goes into position 8, regardless of row order.
+The PDF describes the original run and its replay check. This version runs the experiments directly. The JavaScript test also computes the grapheme and NFC reference with its `--reference` option.
 
-Each [Python](results/python.txt), [JavaScript](results/javascript.txt), [C#](results/csharp.txt) and [C++](results/cpp.txt) log has 67 rows. The first 65 contain the input and four measurements for each sample. The last two contain the comparisons.
+## Evidence
 
-The [CSV](results/results_table.csv) puts the four outputs side by side. Some operations split a character. When the output cannot be displayed, the table shows its decimal codes from the last column of the raw log. The original C++ log contains invalid UTF-8 in those cases.
+- [versions.txt](evidence/versions.txt) lists the original tool versions and build options. [run.txt](evidence/run.txt) records the console output.
+- [input-bytes.tsv](evidence/input-bytes.tsv) records the input bytes. Each language log contains ID, length, reversal, first three units, uppercase and exact equality. Hexadecimal preserves incomplete UTF-8 and UTF-16 sequences.
+- [graphemes.tsv](evidence/graphemes.tsv) contains ID, grapheme count, first three clusters, reversal and NFC equality. A 1 means the pair matched.

@@ -1,7 +1,3 @@
 * text=auto eol=lf
-test_strings.txt -text
-results/*.txt -text -whitespace
-results/cpp.txt -diff
-
-final/data/* -text
-final/evidence/** -text
+data/* -text
+evidence/** -text -whitespace
